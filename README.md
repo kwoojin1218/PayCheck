@@ -3,6 +3,33 @@
 Kotlin + XML 레이아웃 + SQLite 로 만든 알바생 급여·주휴수당 계산기입니다.
 기획서의 6개 화면과 DB 4개 테이블(workplace, work_record, salary_result, setting)을 모두 구현했습니다.
 
+## 📱 스크린샷
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="220" alt="홈 화면"></td>
+    <td align="center"><img src="docs/screenshots/result.png" width="220" alt="급여 결과 화면"></td>
+    <td align="center"><img src="docs/screenshots/stats.png" width="220" alt="월별 통계 화면"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>홈</b><br>이번 달 예상 실수령액과 다음 급여일</td>
+    <td align="center"><b>급여 결과</b><br>근무처별 기본급·주휴수당·공제 내역</td>
+    <td align="center"><b>월별 통계</b><br>최근 6개월 실수령액 막대그래프</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/record.png" width="220" alt="근무 기록 입력 화면"></td>
+    <td align="center"><img src="docs/screenshots/workplace.png" width="220" alt="근무처 관리 화면"></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center"><b>근무 기록 입력</b><br>날짜·출퇴근·휴게시간 기록</td>
+    <td align="center"><b>근무처 관리</b><br>시급·급여일·공제 방식 설정</td>
+    <td></td>
+  </tr>
+</table>
+
+> 스크린샷은 예시 데이터(카페·편의점 2곳, 2026년 7~12월 근무 기록)를 넣어 에뮬레이터에서 촬영했어요.
+
 ## 1. 프로젝트 열기 (Android Studio)
 
 이 폴더는 Gradle 설정, 테마, 아이콘까지 들어 있는 **완성 프로젝트**예요.
