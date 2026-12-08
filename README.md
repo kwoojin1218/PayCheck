@@ -1,91 +1,118 @@
-# PayCheck – 급여 계산기 앱 (Android Studio 소스)
+# 💰 PayCheck
 
-Kotlin + XML 레이아웃 + SQLite 로 만든 알바생 급여·주휴수당 계산기입니다.
-기획서의 6개 화면과 DB 4개 테이블(workplace, work_record, salary_result, setting)을 모두 구현했습니다.
+**아르바이트생을 위한 급여·주휴수당 계산기 Android 앱**
 
-## 📱 스크린샷
+출퇴근 시간만 기록하면 이번 달 받을 돈을 자동으로 계산해 줍니다.
+기본급뿐 아니라 놓치기 쉬운 **주휴수당**, **야간·연장 가산수당**, **3.3% / 4대보험 공제**까지 반영해서
+"이번 달에 실제로 통장에 얼마가 들어오는지"를 한눈에 보여 줍니다.
+
+<p align="center">
+  <img src="docs/screenshots/home.png" width="220" alt="홈 화면">
+  &nbsp;
+  <img src="docs/screenshots/result.png" width="220" alt="급여 결과 화면">
+  &nbsp;
+  <img src="docs/screenshots/stats.png" width="220" alt="월별 통계 화면">
+</p>
+
+---
+
+## 🤔 왜 만들었나요?
+
+아르바이트를 하다 보면 이런 고민이 생깁니다.
+
+- 이번 달 몇 시간 일했는지 따로 적어 두지 않으면 헷갈린다.
+- 주휴수당을 받을 수 있는지, 얼마인지 계산하기 어렵다.
+- 3.3%를 떼는지 4대보험을 떼는지에 따라 실수령액이 달라진다.
+- 알바를 두 군데 이상 하면 급여일도, 시급도 제각각이다.
+
+PayCheck는 **근무 기록 → 급여 계산 → 통계**까지 한 앱에서 해결해서,
+내가 받을 급여를 직접 확인하고 잘못 지급된 급여도 알아챌 수 있도록 돕습니다.
+
+---
+
+## ✨ 주요 기능
+
+| 기능 | 설명 |
+|---|---|
+| 🏪 **여러 근무처 관리** | 근무처마다 시급, 급여일, 공제 방식, 5인 이상 사업장 여부를 따로 설정 |
+| ⏰ **근무 기록** | 날짜, 출근·퇴근 시간, 휴게시간, 메모를 기록. 자정을 넘는 야간 근무도 지원 |
+| 🧮 **자동 급여 계산** | 기본급 + 주휴수당 + 가산수당 − 공제 = 실수령액을 근무처별로 계산 |
+| 🏠 **이번 달 한눈에 보기** | 홈 화면에서 이번 달 예상 실수령액, 근무 일수·시간, 다음 급여일(D-day) 확인 |
+| 📊 **월별 통계** | 최근 6개월 실수령액을 막대그래프로 보여 주고 총 급여·월평균 계산 |
+| ⚠️ **최저시급 경고** | 입력한 시급이 최저시급(2026년 10,320원)보다 낮으면 경고 표시 |
+| 🔔 **급여일 알림** | 급여일 하루 전과 당일에 알림 |
+| 📤 **공유 & 백업** | 급여 결과를 메신저로 공유하고, 근무 기록 전체를 CSV 형식으로 내보내기 |
+
+---
+
+## 📱 화면 소개
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/home.png" width="220" alt="홈 화면"></td>
-    <td align="center"><img src="docs/screenshots/result.png" width="220" alt="급여 결과 화면"></td>
-    <td align="center"><img src="docs/screenshots/stats.png" width="220" alt="월별 통계 화면"></td>
+    <td align="center" width="33%"><img src="docs/screenshots/home.png" width="220" alt="홈"></td>
+    <td align="center" width="33%"><img src="docs/screenshots/record.png" width="220" alt="근무 기록 입력"></td>
+    <td align="center" width="33%"><img src="docs/screenshots/result.png" width="220" alt="급여 결과"></td>
   </tr>
   <tr>
-    <td align="center"><b>홈</b><br>이번 달 예상 실수령액과 다음 급여일</td>
-    <td align="center"><b>급여 결과</b><br>근무처별 기본급·주휴수당·공제 내역</td>
-    <td align="center"><b>월별 통계</b><br>최근 6개월 실수령액 막대그래프</td>
+    <td valign="top"><b>① 홈</b><br>이번 달 예상 실수령액을 가장 크게 보여 주고, 가장 가까운 급여일을 D-day로 알려 줍니다.</td>
+    <td valign="top"><b>② 근무 기록 입력</b><br>근무처를 고르고 날짜·출퇴근·휴게시간을 입력합니다. 같은 날 시간이 겹치는 기록은 저장되지 않아요.</td>
+    <td valign="top"><b>③ 급여 결과</b><br>월을 넘겨 가며 근무처별 근무시간, 기본급, 주휴수당, 가산수당, 공제액, 실수령액을 확인합니다.</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/record.png" width="220" alt="근무 기록 입력 화면"></td>
-    <td align="center"><img src="docs/screenshots/workplace.png" width="220" alt="근무처 관리 화면"></td>
+    <td align="center"><img src="docs/screenshots/stats.png" width="220" alt="월별 통계"></td>
+    <td align="center"><img src="docs/screenshots/workplace.png" width="220" alt="근무처 관리"></td>
     <td></td>
   </tr>
   <tr>
-    <td align="center"><b>근무 기록 입력</b><br>날짜·출퇴근·휴게시간 기록</td>
-    <td align="center"><b>근무처 관리</b><br>시급·급여일·공제 방식 설정</td>
-    <td></td>
+    <td valign="top"><b>④ 월별 통계</b><br>최근 6개월 실수령액 막대그래프와 달마다 일한 시간·급여 목록을 보여 줍니다.</td>
+    <td valign="top"><b>⑤ 근무처 관리</b><br>근무처를 추가·수정·삭제하고 시급, 급여일, 공제 방식(3.3% / 4대보험 / 없음)을 정합니다.</td>
+    <td valign="top"><b>⑥ 설정</b> (스크린샷 없음)<br>최저시급 기준과 4대보험 요율 수정, 급여일 알림 켜기, 근무 기록 내보내기, 데이터 초기화.</td>
   </tr>
 </table>
 
-> 스크린샷은 예시 데이터(카페·편의점 2곳, 2026년 7~12월 근무 기록)를 넣어 에뮬레이터에서 촬영했어요.
+> 스크린샷은 예시 데이터(카페·편의점 2곳, 2026년 7~12월 근무 기록)를 넣어 촬영했어요.
 
-## 1. 프로젝트 열기 (Android Studio)
+---
 
-이 폴더는 Gradle 설정, 테마, 아이콘까지 들어 있는 **완성 프로젝트**예요.
+## 🧮 급여는 이렇게 계산해요
 
-1. Android Studio → **File → Open** → 이 `PayCheck` 폴더 선택
-2. Gradle 동기화가 끝날 때까지 기다리기 (처음엔 Gradle 9.6.1 등을 내려받아 몇 분 걸려요)
-3. 버전 문제로 동기화가 실패하면 Android Studio 가 띄우는 **Upgrade / Sync** 안내를 따르면 돼요
-
-- 패키지: `com.example.paycheck` / 언어: Kotlin / minSdk 26 / targetSdk 35 / compileSdk 37
-- AGP 9.5.3 (Kotlin 내장), Gradle 9.6.1, compileSdk 37 — Android Studio 2026.2 에서 빌드·실행 확인
-
-## 2. 제출용 zip 만들기
-
-Android Studio 메뉴 **File → Export → Export to Zip File...** 을 누르면 빌드 폴더를 뺀 소스 zip 이 만들어져요.
-
-## 3. 실행
-
-위쪽 ▶ (Run) 버튼 → 에뮬레이터 또는 USB로 연결한 폰.
-
-## 4. 화면 구성 (기획서와 동일)
-
-| 화면 | 파일 |
+| 항목 | 계산 방법 |
 |---|---|
-| ① 홈 | `MainActivity.kt` / `activity_main.xml` |
-| ② 근무 기록 입력 | `RecordActivity.kt` / `activity_record.xml` |
-| ③ 급여 결과 | `ResultActivity.kt` / `activity_result.xml` |
-| ④ 월별 통계 | `StatsActivity.kt`, `BarChartView.kt` / `activity_stats.xml` |
-| ⑤ 근무처 관리 | `WorkplaceActivity.kt` / `activity_workplace.xml` |
-| ⑥ 설정 | `SettingsActivity.kt` / `activity_settings.xml` |
+| **기본급** | 시급 × 실근무시간 (휴게시간 제외) |
+| **주휴수당** | 한 주(월~일)에 15시간 이상 일한 경우 → (주 근로시간 ÷ 40) × 8시간 × 시급 *(최대 40시간 기준)* |
+| **가산수당** | 5인 이상 사업장만 적용 → 시급 × 0.5 × (하루 8시간 초과 시간 + 야간 22:00~06:00 근무 시간) |
+| **공제** | 근무처별 선택 → **3.3%** (프리랜서 방식) / **4대보험** / **없음** |
+| **실수령액** | 기본급 + 주휴수당 + 가산수당 − 공제 |
 
-공통: `DbHelper.kt`(SQLite), `SalaryCalculator.kt`(급여 계산), `Models.kt`, `Util.kt`, `BaseActivity.kt`
+**4대보험 기본 요율 (2026년, 근로자 부담분)** — 설정에서 바꿀 수 있어요.
+국민연금 4.75% · 건강보험 3.595% · 장기요양 (건강보험료의 13.14%) · 고용보험 0.9%
 
-## 5. 사용 순서 (테스트)
+### 계산 예시 (스크린샷의 11월 "카페 모먼트")
 
-1. 홈 → **근무처 관리** → 이름/시급/급여일 입력 후 저장
-2. 홈 → **+ 근무 기록 추가** → 날짜, 출퇴근 시간 입력 후 저장 (여러 날 입력)
-3. 홈의 **이번 달 예상 실수령액** 확인, **급여 결과** 에서 상세 확인
-4. **월별 통계** 에서 막대그래프 확인
+- 시급 10,800원 × 66.5시간 = 기본급 **718,200원**
+- 주휴수당 **100,440원** (주 15시간 이상 일한 주만 합산)
+- 공제 전 합계 818,640원 − 3.3% 공제 27,015원 = 실수령액 **791,625원**
 
-## 6. 계산 방식
+---
 
-- 기본급 = 시급 × 실근무시간 (휴게시간 제외)
-- 주휴수당 = (주 근로시간(최대 40) ÷ 40) × 8 × 시급 — 주 15시간 이상인 주만, 개근 가정
-- 가산수당 = 시급 × 0.5 × (하루 8시간 초과 + 야간 22~06시 근무시간) — 5인 이상 사업장만
-- 공제 = 3.3% / 4대보험 / 없음 중 선택
-- 4대보험 기본 요율(2026): 국민연금 4.75%, 건강보험 3.595%, 장기요양 = 건강보험료의 13.14%, 고용보험 0.9% (설정에서 수정 가능)
-- 최저시급 기본값 10,320원 (설정에서 수정 가능)
+## ℹ️ 알아 두면 좋은 점
 
-## 7. 입력 검사
+- 주휴수당은 **그 주에 개근했다고 가정**한 예상 금액이라 실제 급여명세서와 다를 수 있어요.
+- 한 달 안의 기록으로만 주를 나누기 때문에, 월초·월말에 걸친 주는 실제와 조금 다를 수 있어요.
+- 공휴일 휴일근로 가산은 계산하지 않아요. 연장·야간 가산만 반영해요.
+- 소득세를 정확히 계산하지 않고, 선택한 공제율만 적용해요.
+- 급여일 알림은 미리 예약하는 방식이 아니라 **앱을 열었을 때** 급여일 하루 전이나 당일이면 알려 줘요.
+- 모든 데이터는 휴대폰 안(SQLite)에만 저장되고 외부 서버로 보내지 않아요.
 
-- 같은 근무처·같은 날짜에 시간이 겹치는 근무 기록은 저장되지 않아요.
-- 설정의 급여일 알림 스위치는 누르는 즉시 저장돼요.
+---
 
-## 8. 알려진 단순화
+## 🛠 사용 기술
 
-- 휴일근로 가산은 계산하지 않아요 (공휴일 정보가 없어서). 연장·야간 가산만 반영해요.
-- 주휴수당은 한 달 안의 기록만으로 주 단위를 계산해서, 월초·월말에 걸친 주는 실제와 조금 다를 수 있어요.
-- 소득세/지방세 정확한 계산은 하지 않고, 선택한 공제율만 적용해요.
-- 급여일 알림은 알림 예약이 아니라 **앱을 열 때** 급여일 하루 전/당일이면 알림을 띄우는 방식이에요.
+- **Kotlin**, Android SDK (minSdk 26 / targetSdk 35)
+- **XML 레이아웃**, 그래프는 Custom View(`BarChartView`)로 직접 그림
+- **SQLite** (`SQLiteOpenHelper`): `workplace`, `work_record`, `salary_result`, `setting` 4개 테이블
+- `java.time` API로 날짜·시간·주 단위 계산
+
+---
+
+<sub>명지전문대 모바일프로그래밍 수업 과제로 만든 앱입니다.</sub>
